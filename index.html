@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07110d">
+  <title>SecureDesk | Security Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="SecureDesk home"><span class="brand-mark">S</span><span>Secure<span class="green">Desk</span></span></a>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav>
+        <button class="nav-link active" data-view="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-link" data-view="analyzer">⌕ <span>Security analyser</span></button>
+        <button class="nav-link" data-view="search">⌕ <span>Resource search</span></button>
+        <button class="nav-link" data-view="activity">◷ <span>Activity</span></button>
+        <button class="nav-link" data-view="settings">⚙ <span>Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="safe-indicator"><span class="pulse"></span><div><b>Local demo</b><small>Your test stays in this browser</small></div></div>
+        <button class="logout" id="logoutBtn">Log out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">SECURITY WORKSPACE</p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="status-pill"><i></i> Demo mode</span><div class="avatar">U</div></div>
+      </header>
+
+      <section id="loginView" class="login-wrap hidden">
+        <div class="login-card">
+          <div class="brand large"><span class="brand-mark">S</span><span>Secure<span class="green">Desk</span></span></div>
+          <p class="eyebrow">WELCOME BACK</p><h2>Sign in to your workspace</h2>
+          <p class="muted">This is a front-end demonstration. No account credentials are sent or saved.</p>
+          <form id="loginForm">
+            <label for="loginEmail">Email address</label><input id="loginEmail" type="email" placeholder="you@example.com" required>
+            <label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter any demo password" required>
+            <button class="primary full" type="submit">Open dashboard</button>
+          </form>
+          <p class="fine">Demo sign-in only · Connect a secure backend before public launch.</p>
+        </div>
+      </section>
+
+      <section id="dashboardView" class="view">
+        <div class="welcome-row"><div><h2>Good to see you.</h2><p class="muted">Review your security tools and recent checks.</p></div><span class="date-label" id="todayLabel"></span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">⌕</span><p>Security checks</p><strong id="checkCount">0</strong><small>Completed in this session</small></article>
+          <article class="stat-card"><span class="stat-icon">✓</span><p>Strong passwords</p><strong id="strongCount">0</strong><small>Passed strength checks</small></article>
+          <article class="stat-card"><span class="stat-icon">⚑</span><p>Alerts found</p><strong id="alertCount">0</strong><small>Weak or incomplete checks</small></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">TOOLS</p><h2>Security tools</h2></div></div>
+        <div class="tool-grid">
+          <button class="tool-card" data-go="analyzer"><span class="tool-icon">⌁</span><h3>Password analyser</h3><p>Check length and password strength locally.</p><b>Open analyser →</b></button>
+          <button class="tool-card" data-go="search"><span class="tool-icon">⌕</span><h3>Resource search</h3><p>Find trusted security learning resources.</p><b>Search resources →</b></button>
+          <button class="tool-card" data-go="settings"><span class="tool-icon">⚙</span><h3>Privacy settings</h3><p>Control optional location access and preferences.</p><b>Manage settings →</b></button>
+        </div>
+        <div class="notice"><span>ⓘ</span><p><b>Safety note</b><br>Only analyse passwords you own or are authorised to test. Never enter bank PINs, one-time codes, or another person's credentials.</p></div>
+      </section>
+
+      <section id="analyzerView" class="view hidden">
+        <div class="page-intro"><p class="eyebrow">PROTECT YOUR ACCOUNT</p><h2>Password security analyser</h2><p class="muted">The check runs inside this page. Your password is not uploaded, stored, or added to activity history.</p></div>
+        <div class="panel analyzer-panel">
+          <label for="passwordInput">Enter a password you own for a local strength check</label>
+          <div class="password-row"><input id="passwordInput" type="password" autocomplete="new-password" placeholder="Type a test password"><button id="togglePassword" class="secondary" type="button">Show</button></div>
+          <button class="primary" id="analyseBtn" type="button">Analyse password</button>
+          <div id="analysisResult" class="result-box hidden" aria-live="polite"></div>
+          <p class="fine">Do not enter real banking PINs, passwords used elsewhere, recovery codes, or OTPs. For a real account, use its official security settings.</p>
+        </div>
+        <div class="panel"><h3>What the analyser checks</h3><ul class="check-list"><li>At least 12 characters is recommended.</li><li>Uppercase and lowercase letters.</li><li>Numbers and special characters.</li><li>Common or predictable patterns.</li></ul></div>
+      </section>
+
+      <section id="searchView" class="view hidden">
+        <div class="page-intro"><p class="eyebrow">LEARN AND RESEARCH</p><h2>Security resource search</h2><p class="muted">Search this small built-in directory of safe learning topics.</p></div>
+        <div class="searchbar"><span>⌕</span><input id="resourceQuery" type="search" placeholder="Search passwords, phishing, backups..."></div>
+        <div id="resourceResults" class="resource-list"></div>
+        <p class="fine">This demo does not search bank accounts, access private systems, or retrieve confidential records.</p>
+      </section>
+
+      <section id="activityView" class="view hidden">
+        <div class="page-intro"><p class="eyebrow">SESSION RECORD</p><h2>Recent activity</h2><p class="muted">Only non-sensitive events are listed. Password text is never recorded.</p></div>
+        <div class="panel"><div class="section-heading"><h3>Activity log</h3><button id="clearActivity" class="secondary">Clear history</button></div><div id="activityList" class="activity-list"><p class="muted">No activity yet.</p></div></div>
+      </section>
+
+      <section id="settingsView" class="view hidden">
+        <div class="page-intro"><p class="eyebrow">PREFERENCES</p><h2>Settings and privacy</h2><p class="muted">Manage optional features for this browser demo.</p></div>
+        <div class="panel setting-row"><div><h3>Location access</h3><p class="muted">Location is off by default. Turn it on only if a future feature genuinely needs it.</p></div><label class="switch"><input id="locationToggle" type="checkbox"><span></span></label></div>
+        <div class="panel"><h3>Privacy and data</h3><p class="muted">This demo stores only session counters and activity in the current page memory. Refreshing the page clears them. It does not connect to a bank or external account.</p><button id="resetBtn" class="danger">Reset demo data</button></div>
+      </section>
+      <footer>SecureDesk · Security awareness demo · <span id="year"></span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
